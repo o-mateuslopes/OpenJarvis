@@ -82,6 +82,9 @@ jobs:
   macos:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # A corrida diária cobre Linux em contentores; macOS agendado falha quando
+    # os runners da Apple não têm capacidade e gera ruído. PRs continuam a testar.
+    if: github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
